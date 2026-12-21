@@ -70,6 +70,7 @@ public class OnlinePlayer : NetworkBehaviour
 
     void ContactWall()
     {
+        // 壁がなかったら移動する
         if(!mazeGenerator.IsWall(position.x + moveDir.x,position.y + moveDir.y))
         {
             position += moveDir;
@@ -78,6 +79,7 @@ public class OnlinePlayer : NetworkBehaviour
 
     void Move()
     {
+        // Z軸以外を指定した位置を作成
         Vector3 targetPos = new Vector3(position.x, position.y, transform.position.z);
         if (Vector3.Distance(transform.position, targetPos) < 0.01f)
         {
@@ -86,9 +88,12 @@ public class OnlinePlayer : NetworkBehaviour
         }
         transform.position = Vector3.MoveTowards(transform.position, targetPos, moveSpeed * Time.deltaTime);
 
+        // ターゲットのポジションから自身の位置を減らすことによって向きを決める
         Vector3 dir = targetPos - transform.position;
-        if(dir.sqrMagnitude > 0.001f)
+        const float NEARLY_ZERO = 0.001f; // ほぼゼロとみなすための変数
+        if (dir.sqrMagnitude > NEARLY_ZERO)
         {
+            // オブジェクトの上方向をターゲットに向ける
             transform.up = dir.normalized;
         }
     }
