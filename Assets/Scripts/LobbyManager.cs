@@ -29,9 +29,11 @@ public class LobbyManager : NetworkBehaviour
         {
             return;
         }
+        // UnityTransportを取得する
         var hostIP = NetworkManager.Singleton.GetComponent<UnityTransport>();
-        hostIP.SetConnectionData("127.0.0.1", 7);
+        hostIP.SetConnectionData("127.0.0.1", 7); // 自分自身のIPアドレスとポート番号をセットする
 
+        // ホストを開始する
         NetworkManager.Singleton.StartHost();
         hostButton.SetActive(false);
         clientButton.SetActive(false);
@@ -56,6 +58,7 @@ public class LobbyManager : NetworkBehaviour
         var clientIP = NetworkManager.Singleton.GetComponent<UnityTransport>();
         clientIP.SetConnectionData(IpInputField.text.Trim(), 7);
 
+        // クライアントを開始させる
         NetworkManager.Singleton.StartClient();
         hostButton.SetActive(false);
         clientButton.SetActive(false);
@@ -90,6 +93,7 @@ public class LobbyManager : NetworkBehaviour
 
     public void OnClickShutdown()
     {
+        // ネットワークを停止させる
         NetworkManager.Singleton.Shutdown();
         hostButton.SetActive(true);
         clientButton.SetActive(true);
@@ -116,6 +120,7 @@ public class LobbyManager : NetworkBehaviour
         // ネットワークを1つずつ調べる
         foreach (var networkInterface in address)
         {
+            // オフラインだったら抜ける
             if(networkInterface.OperationalStatus != OperationalStatus.Up)
             {
                 continue;
@@ -160,6 +165,7 @@ public class LobbyManager : NetworkBehaviour
     [Rpc(SendTo.Everyone)]
     void SendHostIpToEveryoneRpc(string ip)
     {
+        // 引数のIPを表示する
         isHostText.text = "Host IP : " + ip;
     }
 }

@@ -73,7 +73,8 @@ public class Player : MonoBehaviour
         transform.position = Vector3.MoveTowards(transform.position, targetPos, moveSpeed * Time.deltaTime);
 
         Vector3 dir = targetPos - transform.position;
-        if(dir.sqrMagnitude > 0.001f)
+        const float NEARLY_ZERO = 0.001f; // ほぼゼロとみなすための変数
+        if (dir.sqrMagnitude > NEARLY_ZERO)
         {
             transform.up = dir.normalized;
         }
