@@ -3,15 +3,16 @@ using UnityEngine.SceneManagement;
 
 public class SoundManager : MonoBehaviour
 {
-    [SerializeField] AudioSource bgmSource;
-    [SerializeField]AudioSource seSource;
-    [SerializeField]AudioClip buttonClip;
-    [SerializeField]AudioClip timerClip;
-    [SerializeField] AudioClip menuBgm;
-    [SerializeField] AudioClip gameBgm;
-    [SerializeField] AudioClip clearBgm;
-    [SerializeField] AudioClip overBgm;
+    [SerializeField] AudioSource bgmSource; // BGMの入れるため
+    [SerializeField]AudioSource seSource; // SEを入れるため
+    [SerializeField]AudioClip buttonClip; // ボタンのSE
+    [SerializeField]AudioClip timerClip; // タイマーのSE
+    [SerializeField] AudioClip menuBgm; // メニュー（Title、StageSelect、OnlineEnemy）のBGM
+    [SerializeField] AudioClip gameBgm; // ゲームシーンのBGM
+    [SerializeField] AudioClip clearBgm; // クリア画面のBGM
+    [SerializeField] AudioClip overBgm; // ゲームオーバー画面のBGM
 
+    // サウンドマネージャーのゲッタセッター
     public static SoundManager Instance
     {
         get; private set;
@@ -51,6 +52,7 @@ public class SoundManager : MonoBehaviour
         seSource.PlayOneShot(timerClip);
     }
 
+    // それぞれのシーンの名前に対応したBGMを入れる
     void OnSceneLoaded(Scene scene,LoadSceneMode mode)
     {
         switch (scene.name)
